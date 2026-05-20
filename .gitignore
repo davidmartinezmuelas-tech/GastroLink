@@ -12,3 +12,4 @@
 *.aab
 node_modules/
 server/.env
+*.hprof

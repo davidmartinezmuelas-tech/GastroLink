@@ -46,8 +46,8 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("String", "AI_BASE_URL", "\"https://gastrolink-onjy.onrender.com\"")
-            buildConfigField("String", "AI_PROXY_TOKEN", "\"$aiProxyTokenDebug\"")
+            buildConfigField("String", "AI_BASE_URL", "\"https://gastrolink-proxy.onrender.com\"")
+            buildConfigField("String", "AI_PROXY_TOKEN", "\"damTFG26\"")
             buildConfigField("boolean", "AI_ENABLED", "true")
         }
 
