@@ -133,7 +133,7 @@ O desde: `Ajustes → Ver planes → Activar Premium Demo (gratis)`
 
 El asistente IA y las recomendaciones no llaman directamente a la API de IA. Pasan por un servidor proxy desplegado en **Render.com** que gestiona las claves de API de forma segura.
 
-**URL del servidor:** `https://gastrolink-onjy.onrender.com`
+**URL del servidor:** `https://gastrolink-proxy.onrender.com`
 
 > ⚠️ El servidor usa el plan gratuito de Render, que hiberna tras 15 min de inactividad. La primera petición puede tardar hasta 30-50 segundos en "despertar". Las siguientes son rápidas.
 
