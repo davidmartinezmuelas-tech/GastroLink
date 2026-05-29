@@ -61,7 +61,7 @@ fun ChatScreen(
     Scaffold(
         topBar = {
             GastroTopBar(
-                title = "Asistente IA",
+                title = "GastroBot",
                 onBack = onBack,
                 actions = {
                     if (messages.isNotEmpty()) {

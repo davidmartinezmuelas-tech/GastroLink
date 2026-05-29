@@ -334,7 +334,7 @@ fun AppNavGraph(
             ExtendedFloatingActionButton(
                 onClick = { navController.navigate(AppRoute.CHAT) },
                 icon = { Icon(Icons.Filled.Edit, contentDescription = null) },
-                text = { Text("Asistente IA") }
+                text = { Text("GastroBot") }
             )
         }
     }
