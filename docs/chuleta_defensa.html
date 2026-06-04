@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Chuleta — GastroLink TFG</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #1a1f2e;
+      --border: #2a3352;
+      --orange: #ff6b35;
+      --green: #4caf82;
+      --blue: #4a9eff;
+      --purple: #9b6fff;
+      --yellow: #ffd166;
+      --text: #e8eaf0;
+      --muted: #7b8ab8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px 12px 40px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    header {
+      text-align: center;
+      padding: 16px 0 20px;
+    }
+
+    header .emoji { font-size: 2.2rem; display: block; margin-bottom: 6px; }
+    header h1 { font-size: 1.4rem; font-weight: 800; }
+    header p  { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+
+    /* ── SECTION ── */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      cursor: pointer;
+      user-select: none;
+      gap: 10px;
+    }
+
+    .section-header .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-header .ico { font-size: 1.3rem; flex-shrink: 0; }
+
+    .section-header h2 {
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    .section-header .arrow {
+      color: var(--muted);
+      font-size: .9rem;
+      transition: transform .25s;
+      flex-shrink: 0;
+    }
+
+    .section.open .section-header .arrow { transform: rotate(90deg); }
+
+    .section-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section.open .section-body { display: block; }
+
+    /* ── ITEMS ── */
+    .item {
+      margin-top: 14px;
+    }
+
+    .item .q {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 5px;
+    }
+
+    .item .a {
+      font-size: .9rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .item .a em { color: var(--muted); font-style: normal; }
+
+    /* ── CODE ── */
+    code {
+      background: rgba(255,255,255,.07);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      font-size: .85em;
+      color: var(--yellow);
+    }
+
+    /* ── PILLS ── */
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill {
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .p-o { background: rgba(255,107,53,.2); color: var(--orange); }
+    .p-g { background: rgba(76,175,130,.2); color: var(--green); }
+    .p-b { background: rgba(74,158,255,.2); color: var(--blue); }
+    .p-p { background: rgba(155,111,255,.2); color: var(--purple); }
+
+    /* ── FORMULA ── */
+    .formula {
+      background: rgba(0,0,0,.3);
+      border-left: 3px solid var(--orange);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: monospace;
+      font-size: .85rem;
+      line-height: 1.8;
+      margin-top: 8px;
+      color: #c9d1d9;
+    }
+
+    /* ── FLOW ── */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .f-box {
+      background: rgba(255,107,53,.1);
+      border: 1px solid rgba(255,107,53,.25);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--orange);
+      text-align: center;
+    }
+
+    .f-arrow { color: var(--muted); font-size: .8rem; }
+
+    /* ── DIVIDER ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+
+    /* ── NUMBERS ── */
+    .num-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .num-box {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .num-box .val { font-size: 1.5rem; font-weight: 800; color: var(--orange); display: block; }
+    .num-box .lbl { font-size: .72rem; color: var(--muted); margin-top: 2px; display: block; }
+
+    /* color accents per section */
+    .s-arch   .section-header { border-left: 3px solid var(--blue); }
+    .s-nutri  .section-header { border-left: 3px solid var(--green); }
+    .s-ia     .section-header { border-left: 3px solid var(--purple); }
+    .s-bbdd   .section-header { border-left: 3px solid var(--yellow); }
+    .s-free   .section-header { border-left: 3px solid var(--orange); }
+    .s-test   .section-header { border-left: 3px solid var(--green); }
+    .s-preg   .section-header { border-left: 3px solid #ff4d6d; }
+    .s-datos  .section-header { border-left: 3px solid var(--blue); }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="emoji">🍽️</span>
+  <h1>GastroLink — Chuleta TFG</h1>
+  <p>Toca cada bloque para desplegar. Úsala con el móvil en la defensa.</p>
+</header>
+
+<!-- ══ NÚMEROS CLAVE ══ -->
+<div class="section open s-datos">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="left"><span class="ico">📊</span><h2>Números clave</h2></div>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="num-grid">
+      <div class="num-box"><span class="val">13</span><span class="lbl">Pantallas Compose</span></div>
+      <div class="num-box"><span class="val">49</span><span class="lbl">Tests unitarios</span></div>
+      <div class="num-box"><span class="val">4</span><span class="lbl">Entidades Room</span></div>
+      <div class="num-box"><span class="val">19</span><span class="lbl">Rutas de navegación</span></div>
+      <div class="num-box"><span class="val">3</span><span class="lbl">Capas arquitectura</span></div>
+      <div class="num-box"><span class="val">20</span><span class="lbl">Platos en el catálogo</span></div>
+      <div class="num-box"><span class="val">300+</span><span class="lbl">Commits en Git</span></div>
+      <div class="num-box"><span class="val">API 26+</span><span class="lbl">Android 8.0+</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ARQUITECTURA ══ -->
+<div class="section s-arch">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="left"><span class="ico">🏗️</span><h2>Arquitectura</h2></div>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="item">
+      <div class="q">¿Qué arquitectura usas?</div>
+      <div class="a"><strong>Clean Architecture + MVVM.</strong> El código se divide en tres capas: UI, Dominio y Datos. La regla es que las capas internas nunca dependen de las externas.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Para qué sirve cada capa?</div>
+      <div class="a">
+        <strong>UI</strong> — Pantallas Compose + AppViewModel. Solo presenta datos.<br>
+        <strong>Dominio</strong> — Kotlin puro, sin Android. Lógica de negocio y casos de uso.<br>
+        <strong>Datos</strong> — Room, DataStore, Ktor. Repositorios que abstraen de dónde viene el dato.
+      </div>
+    </div>
+    <div class="item">
+      <div class="q">¿Por qué un solo ViewModel?</div>
+      <div class="a">Un <code>AppViewModel</code> centraliza el estado en un <code>AppUiState</code>. Todas las pantallas observan el mismo <code>StateFlow</code>, lo que evita inconsistencias entre pantallas.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué ventaja tiene esta arquitectura?</div>
+      <div class="a">La capa de dominio es independiente de Android, por eso se puede testear con JUnit sin emulador. Y si mañana quiero cambiar Room por otra BD, solo toco la capa de datos.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NUTRICIÓN ══ -->
+<div class="section s-nutri">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="left"><span class="ico">🥗</span><h2>Seguimiento nutricional</h2></div>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="item">
+      <div class="q">¿Qué macros trackea?</div>
+      <div class="a">Calorías (kcal), proteínas, carbohidratos y grasas. Se actualizan en tiempo real al añadir o quitar platos.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué es el TDEE y cómo lo calculas?</div>
+      <div class="a">El <strong>TDEE</strong> (Total Daily Energy Expenditure) es el total de calorías que quema una persona al día. Lo calculo con la fórmula de Mifflin-St Jeor:</div>
+      <div class="formula">
+BMR (hombre) = 10×peso + 6.25×altura − 5×edad + 5
+BMR (mujer)  = 10×peso + 6.25×altura − 5×edad − 161
+
+TDEE = BMR × factor actividad
+  Baja: ×1.2 | Media: ×1.55 | Alta: ×1.725
+
+Objetivo perder peso:  TDEE − 500 kcal
+Objetivo ganar músculo: TDEE + 300 kcal
+      </div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué pasa si no quieres poner perfil?</div>
+      <div class="a">Hay un modo <strong>sin perfil</strong>. El usuario ve los macros del plato pero sin comparar con su TDEE personal. Útil para quien solo quiere curiosidad, no seguimiento serio.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Cómo funciona el modo grupal?</div>
+      <div class="a">Cada ítem del carrito tiene un <code>participantId</code>. Los macros se calculan por separado para cada participante y luego se muestra también el total global del pedido.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ INTELIGENCIA ARTIFICIAL ══ -->
+<div class="section s-ia">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="left"><span class="ico">🤖</span><h2>Inteligencia Artificial</h2></div>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="item">
+      <div class="q">¿Qué IA usas?</div>
+      <div class="a"><strong>Llama 3.3 70B</strong> de Meta, servido a través de <strong>Groq</strong>. Groq usa hardware especializado (LPU) que hace la inferencia muy rápida y barata.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Cómo llega la app a la IA?</div>
+      <div class="a">La app nunca habla directamente con Groq. Hay un proxy intermedio:</div>
+      <div class="flow">
+        <div class="f-box">📱 App</div>
+        <span class="f-arrow">→</span>
+        <div class="f-box">🔐 Proxy<br><small>Node.js</small></div>
+        <span class="f-arrow">→</span>
+        <div class="f-box">⚡ Groq</div>
+        <span class="f-arrow">→</span>
+        <div class="f-box">🧠 Llama<br><small>3.3 70B</small></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="q">¿Por qué un servidor proxy?</div>
+      <div class="a"><strong>Seguridad.</strong> La API key de Groq nunca está en el APK. Si alguien descompila la app, no encuentra ningún secreto. La key solo vive como variable de entorno en el servidor de Render.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué hace exactamente la IA?</div>
+      <div class="a">
+        <strong>1. Recomendaciones:</strong> Al confirmar el pedido analiza los macros y el perfil del usuario y genera una valoración de 2 frases.<br><br>
+        <strong>2. Chat:</strong> Asistente conversacional multi-turno. Recuerda el contexto de la conversación porque enviamos el historial completo en cada petición.
+      </div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué pasa si no hay internet?</div>
+      <div class="a">El <code>GetRecommendationUseCase</code> detecta que no hay conexión y usa el <strong>motor local</strong> (<code>RecommendationEngineLocal</code>), que genera una recomendación básica con reglas sin llamada remota.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué seguridad tiene el servidor?</div>
+      <div class="a">
+        — Token Bearer obligatorio en cada petición<br>
+        — Rate limit: 30 peticiones/min por IP<br>
+        — Tamaño máximo de petición: 20 KB<br>
+        — Respuestas truncadas a 500 caracteres
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BASE DE DATOS ══ -->
+<div class="section s-bbdd">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="left"><span class="ico">🗄️</span><h2>Base de datos</h2></div>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="item">
+      <div class="q">¿Qué base de datos usas?</div>
+      <div class="a"><strong>Room</strong>, que es la capa de abstracción de Android sobre SQLite. Permite escribir consultas en SQL anotadas en Kotlin y devuelve <code>Flow</code> para observar cambios reactivamente.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué tablas tienes?</div>
+      <div class="a">
+        <strong>OrderEntity</strong> — cabecera del pedido (modo, fecha, sucursal)<br>
+        <strong>OrderItemEntity</strong> — cada plato con macros y cantidad<br>
+        <strong>ParticipantEntity</strong> — participantes en pedidos grupales<br>
+        <strong>ProfileEntity</strong> — perfil nutricional del usuario (solo hay uno)
+      </div>
+    </div>
+    <div class="item">
+      <div class="q">¿Por qué Room y no SQLite directo?</div>
+      <div class="a">Room comprueba las queries SQL en <strong>tiempo de compilación</strong>, tiene soporte nativo para corrutinas y <code>Flow</code>, y evita mucho boilerplate de cursor y ContentValues.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué más usas para persistencia?</div>
+      <div class="a"><strong>DataStore</strong> para datos simples clave-valor: si el Premium Demo está activo, el tema visual y el idioma. Es la alternativa moderna a SharedPreferences.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FREEMIUM ══ -->
+<div class="section s-free">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="left"><span class="ico">⭐</span><h2>Sistema Freemium</h2></div>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="item">
+      <div class="q">¿Qué puede hacer el usuario Free?</div>
+      <div class="a">Hacer pedidos individuales y grupales, ver el catálogo y consultar el historial básico. <em>Sin macros, sin IA, sin estadísticas.</em></div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué desbloquea Premium?</div>
+      <div class="a">Perfil nutricional + TDEE, macros en tiempo real, recomendaciones IA, chat IA, estadísticas avanzadas y exportar historial en JSON/CSV.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Cómo está implementado?</div>
+      <div class="a">El entitlement se guarda en DataStore. Toda la lógica de "¿puede acceder?" está en <code>EntitlementUseCase</code>. Las pantallas consultan el estado y redirigen a la pantalla de planes si hace falta. No hay condicionales dispersos por la UI.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Se podría hacer de pago real?</div>
+      <div class="a">Sí. Solo habría que sustituir <code>DataStoreEntitlementRepository</code> por una implementación que consulte Google Play Billing. La lógica de dominio y la UI no cambian nada.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Cómo se activa en la demo?</div>
+      <div class="a"><strong>Ajustes → Premium Demo → Activar.</strong> Listo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRUEBAS ══ -->
+<div class="section s-test">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="left"><span class="ico">🧪</span><h2>Pruebas</h2></div>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="item">
+      <div class="q">¿Qué tipos de pruebas tienes?</div>
+      <div class="a">
+        <strong>Unitarias (JUnit 4)</strong> — 49 casos sobre la capa de dominio, sin emulador.<br>
+        <strong>Integración (Room in-memory)</strong> — operaciones de base de datos sobre una BD que vive en RAM durante el test.<br>
+        <strong>UI (Compose Test + Espresso)</strong> — flujos en emulador o dispositivo.
+      </div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué testeas exactamente?</div>
+      <div class="a">
+        — Cálculo de macros con carrito vacío, un ítem, varios ítems<br>
+        — TDEE con distintos sexos, objetivos y actividades<br>
+        — Que el caso de uso no llama a la IA si el usuario es Free<br>
+        — Que si la IA falla, usa el motor local<br>
+        — Que el CSV y JSON exportados tienen el formato correcto
+      </div>
+    </div>
+    <div class="item">
+      <div class="q">¿Por qué se pueden testear sin emulador?</div>
+      <div class="a">Porque la capa de dominio es <strong>Kotlin puro</strong>, sin ninguna dependencia de Android. JUnit corre directamente en la JVM del ordenador.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué son los mocks/fakes?</div>
+      <div class="a">Para testear <code>GetRecommendationUseCase</code> sin llamar a Groq de verdad, se crean implementaciones falsas de las interfaces de repositorio (<code>FakeEntitlementRepository</code>) que devuelven datos controlados.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PREGUNTAS TÍPICAS DEL TRIBUNAL ══ -->
+<div class="section s-preg">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="left"><span class="ico">🎓</span><h2>Preguntas del tribunal</h2></div>
+    <span class="arrow">▶</span>
+  </div>
+  <div class="section-body">
+    <div class="item">
+      <div class="q">¿Cuál fue la mayor dificultad?</div>
+      <div class="a">Gestionar el estado centralizado para 13 pantallas y el modo grupal con múltiples participantes. Mantener <code>AppUiState</code> coherente entre pantallas requirió pensar mucho en los flujos de datos antes de escribir código.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué cambiarías si empezaras de nuevo?</div>
+      <div class="a">Dividir el <code>AppViewModel</code> (más de 1.000 líneas) en ViewModels más pequeños por feature desde el principio. Funciona bien, pero es muy grande para mantener.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Qué le falta para ser una app real?</div>
+      <div class="a">Autenticación real de usuarios, backend propio para el menú en tiempo real, Google Play Billing para el pago y notificaciones push del estado del pedido.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Por qué Kotlin y no Java?</div>
+      <div class="a">Kotlin es el lenguaje oficial de Android desde 2017. Es más conciso, tiene null-safety nativa, corrutinas para asincronía y es el que usa toda la documentación moderna de Google.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Por qué Jetpack Compose y no XML?</div>
+      <div class="a">Compose es el framework moderno de UI de Android. Es declarativo (describes lo que quieres ver, no los pasos para llegar), elimina el boilerplate de <code>findViewById</code> y se integra perfectamente con StateFlow.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Por qué Groq y no ChatGPT/OpenAI?</div>
+      <div class="a">Groq ofrece inferencia muy rápida gracias a su hardware LPU y tiene un tier gratuito generoso. Para un TFG es ideal. Además, el SDK de Groq es compatible con el de OpenAI, por lo que cambiar sería trivial.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Cómo se despliega el servidor?</div>
+      <div class="a">En <strong>Render.com</strong>, conectado al repositorio de GitHub. Cada push a main despliega automáticamente. El plan gratuito es suficiente para la demo aunque tiene cold start de ~30 segundos tras inactividad.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Los datos del usuario son seguros?</div>
+      <div class="a">Todo se guarda <strong>localmente</strong> en el dispositivo (Room + DataStore). Al servidor solo llegan los macros del pedido para la IA, nunca datos personales identificativos. El perfil nutricional nunca sale del teléfono.</div>
+    </div>
+    <div class="item">
+      <div class="q">¿Funciona sin internet?</div>
+      <div class="a">Sí para todo lo básico: ver el menú, gestionar el carrito, ver el historial. Solo necesita internet para las funciones de IA (recomendaciones y chat).</div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center; color:var(--muted); font-size:.75rem; margin-top:16px;">
+  GastroLink · 2DAM · 2025–2026 · Suerte 🍀
+</p>
+
+<script>
+  function toggle(header) {
+    header.parentElement.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
